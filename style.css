@@ -1,0 +1,431 @@
+/* Plain academic homepage: white background, black text, blue links. */
+
+html {
+  font-size: 17px;
+}
+
+/* Card colors (publications). */
+:root {
+  --c-informal: #a9afb4;
+  --c-informal-bg: #f4f5f6;
+  --c-informal-bd: #dde0e4;
+  --c-informal-bg-hover: #eaedf0;
+}
+
+body {
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+  max-width: 72em;
+  color: #111;
+  background: #fff;
+  /* Latin: Calibri where installed (Windows / Office), Carlito as its open clone.
+     Japanese (and Latin where Calibri is absent): Noto Sans JP, loaded from Google Fonts
+     in the HTML <head>. System Japanese fonts follow as a fallback if the web font fails. */
+  font-family: Calibri, Carlito, "Noto Sans JP",
+    "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: #0645ad;
+  text-decoration: none;
+}
+
+a:visited {
+  color: #0b0080;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Header: name on the left, language switch on the right. */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.7rem;
+  font-weight: normal;
+}
+
+h1 small {
+  font-size: 0.95rem;
+  color: #555;
+  margin-left: 0.5em;
+}
+
+.lang {
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.affil {
+  margin: 0 0 0.75rem;
+  color: #333;
+}
+
+.links,
+nav {
+  font-size: 0.95rem;
+}
+
+nav {
+  margin: 1rem 0 2rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+}
+
+h2 {
+  margin: 2.2rem 0 0.6rem;
+  font-size: 1.25rem;
+  font-weight: normal;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 0.15rem;
+}
+
+h3 {
+  margin: 1.4rem 0 0.4rem;
+  font-size: 1.05rem;
+  font-weight: bold;
+}
+
+/* A subsection heading directly under its section heading sits closer to it. */
+h2 + h3 {
+  margin-top: 0.8rem;
+}
+
+p {
+  margin: 0 0 0.8rem;
+}
+
+ul {
+  padding-left: 1.4em;
+}
+
+/* Publication lists: each entry is a card
+   (title / authors / venue / link pills / collapsible abstract). */
+ol.pubs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+ol.pubs li {
+  position: relative;
+  margin: 0 0 0.8rem;
+  padding: 0.9rem 1.4rem 0.85rem;
+  line-height: 1.45;
+  background: var(--card-bg, var(--c-informal-bg));
+  border: 1px solid var(--card-bd, var(--c-informal-bd));
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  transition: transform 0.18s ease, box-shadow 0.18s ease,
+              border-color 0.18s ease, background 0.18s ease;
+}
+
+/* Hover: the card lifts slightly on a soft, layered shadow */
+ol.pubs li:hover {
+  background: var(--card-bg-hover, var(--c-informal-bg-hover));
+  border-color: var(--card-bd-hover, #c6cdd5);
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 24px rgba(16, 24, 40, 0.08),
+    0 2px 6px rgba(16, 24, 40, 0.04);
+}
+
+/* Publications are grouped by year as a timeline: the year label sits in a
+   narrow left column, a vertical rule runs between the columns, and the cards
+   sit on the right. Mark the final group with .pub-group--last so the rule
+   fades out instead of stopping dead. */
+.pub-group {
+  --year-col: 4rem;
+  --year-gap: 1.6rem;
+  --rule: #d7dbe0;
+  --dot: #346a9f;
+  display: grid;
+  grid-template-columns: var(--year-col) minmax(0, 1fr);
+  column-gap: var(--year-gap);
+}
+
+.pub-year {
+  position: sticky;
+  top: 1rem;
+  z-index: 1;             /* keep the dot in front of the rule (drawn by the later <ol>) */
+  align-self: start;
+  padding-top: 0.55rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #333;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dot on the rule, level with the year label: a solid blue core, a thin white
+   ring that lifts it off the rule, and a soft tinted halo around that. */
+.pub-year::after {
+  content: "";
+  position: absolute;
+  top: 0.95rem;
+  right: calc(-1 * var(--year-gap) / 2 - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dot);
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 5px rgba(52, 106, 159, 0.18);
+}
+
+.pub-group > ol.pubs {
+  position: relative;
+}
+
+/* The vertical rule. The ol's box includes its last card's bottom margin,
+   so the rule runs on through the gap to the next group's dot. */
+.pub-group > ol.pubs::before {
+  content: "";
+  position: absolute;
+  top: 1.2rem;
+  bottom: 0;
+  left: calc(-1 * var(--year-gap) / 2 - 1px);
+  width: 2px;
+  border-radius: 2px;
+  background: var(--rule);
+}
+
+.pub-group--last > ol.pubs::before {
+  background: linear-gradient(var(--rule) 70%, transparent);
+}
+
+/* Narrow screens: stack the year above its cards and drop the rule */
+@media (max-width: 40em) {
+  .pub-group {
+    display: block;
+  }
+  .pub-year {
+    position: static;
+    padding: 0.4rem 0;
+  }
+  .pub-year::after,
+  .pub-group > ol.pubs::before {
+    content: none;
+  }
+}
+
+/* Running number, counted down across all years. Each year's <ol> carries
+   reversed + start="N", where N is the number of its newest entry; the
+   list-item counter picks that up even though the native marker is hidden. */
+/* The number sits in a gutter inside the card's left padding, so wrapped
+   title lines and the author / venue lines all stay flush with each other. */
+ol.pubs.numbered li {
+  padding-left: 3.1rem;
+}
+
+ol.pubs.numbered li .ptitle::before {
+  content: counter(list-item);
+  position: absolute;
+  top: 0.9rem;                        /* = card padding-top */
+  left: 1rem;
+  width: 1.5rem;
+  line-height: calc(1.1rem * 1.3);    /* = the title's line box, so it centres on line 1 */
+  text-align: right;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #8a93a0;
+}
+
+.ptitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  color: #15202b;
+  margin-bottom: 0.2rem;
+}
+
+/* "AI" mark next to a title: the paper's main result was generated by AI.
+   Usage: <div class="ptitle">Title <span class="ai-mark" title="...">AI</span></div> */
+.ai-mark {
+  display: inline-block;
+  margin-left: 0.3em;
+  padding: 0 0.55em;        /* box height ~ the title's em box */
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  vertical-align: middle;
+  white-space: nowrap;
+  color: #694c8e;
+  background: #f2edf8;
+  border: 1px solid #d5c7e7;
+  border-radius: 999px;
+  cursor: default;
+}
+
+/* In running text (the note below the Publications heading) the mark sits on the baseline */
+p .ai-mark {
+  margin-left: 0;
+}
+
+.pauthors {
+  color: #3b4652;
+}
+
+.me {
+  font-weight: 600;
+  color: #111;
+}
+
+/* Author-order marks: ⓒ (contribution order) / ⓡ (random order) used in place of commas */
+.order {
+  margin: 0 0.3em;
+  color: #5b6470;
+  font-weight: normal;
+}
+
+.pvenue {
+  color: #6b7480;
+  font-size: 0.95rem;
+}
+
+/* Space before the link pills: put it on the pills themselves, so several
+   consecutive venue lines stay tight. The authors case covers preprints,
+   which have no venue line. */
+.pvenue + .plinks,
+.pauthors + .plinks {
+  margin-top: 0.55rem;
+}
+
+/* Conference / journal abbreviation, e.g. <b>ESA 2024</b> */
+.pvenue b {
+  font-weight: 600;
+  color: #1f2933;
+}
+
+/* Link pills: white fill, tinted text and border per link type */
+.plinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.1rem;
+}
+
+/* Each pill: white, hairline border, tinted text per link type.
+   On hover the pill fills with its own pale tint and the border takes its text color. */
+.plinks a,
+.pvenue a.slides {
+  --pill: #0645ad;
+  --pill-bd: #aebfd8;
+  --pill-bg: #eef3fb;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--pill);
+  background: #fff;
+  border: 1px solid var(--pill-bd);
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 1px 1px rgba(16, 24, 40, 0.03);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.plinks a:hover,
+.pvenue a.slides:hover {
+  background: var(--pill-bg);
+  border-color: var(--pill);
+  text-decoration: none;
+}
+
+/* Pill colors by link type (dblp-like) */
+.plinks a.journal { --pill: #8c2a58; --pill-bd: #cf8fb0; --pill-bg: #fbf1f6; }
+.plinks a.proc    { --pill: #27527c; --pill-bd: #8fb0d2; --pill-bg: #eef3f9; }
+.plinks a.arxiv   { --pill: #4b5156; --pill-bd: #b9c0c6; --pill-bg: #f1f3f5; }
+
+/* Slides have no dblp counterpart; amber keeps them apart from the other pills */
+.plinks a.slides,
+.pvenue a.slides {
+  --pill: #8a4b08;
+  --pill-bd: #e0b36e;
+  --pill-bg: #fbf3e6;
+}
+
+/* A slides pill placed inline at the end of a venue line (talks) */
+.pvenue a.slides {
+  margin-left: 0.3rem;
+  vertical-align: 0.05em;
+}
+
+/* Talks: a plain numbered list (no cards), newest first. */
+ol.talks {
+  margin: 0 0 1rem;
+  padding-left: 1.8em;
+}
+
+ol.talks li {
+  margin-bottom: 0.7rem;
+  line-height: 1.45;
+}
+
+ol.talks li::marker {
+  color: #5b6470;
+  font-variant-numeric: tabular-nums;
+}
+
+.ttitle {
+  font-weight: 600;
+  color: #15202b;
+}
+
+/* Awards: date label followed by the award text */
+ul.awards {
+  list-style: none;
+  padding-left: 0;
+}
+
+ul.awards li {
+  margin-bottom: 0.45rem;
+}
+
+ul.awards .date {
+  display: inline-block;
+  min-width: 7.5em;
+  color: #5b6470;
+}
+
+footer {
+  margin-top: 3rem;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+@media print {
+  nav,
+  .lang {
+    display: none;
+  }
+  ol.pubs li {
+    box-shadow: none;
+    transform: none;
+    background: #fff;
+    break-inside: avoid;
+  }
+  a {
+    color: #000;
+  }
+  .ai-mark {
+    background: #fff;
+    color: #333;
+    border-color: #888;
+  }
+}
